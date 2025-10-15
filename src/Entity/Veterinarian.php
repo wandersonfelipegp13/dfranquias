@@ -4,9 +4,15 @@ namespace App\Entity;
 
 use App\Repository\VeterinarianRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: VeterinarianRepository::class)]
+#[UniqueEntity(
+    fields: ['crmv'],
+    message: 'Este CRMV já está cadastrado!'
+)]
 #[ORM\HasLifecycleCallbacks]
 class Veterinarian
 {
@@ -19,9 +25,23 @@ class Veterinarian
     private ?string $uuid = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'O nome não deve estar em branco.')]
+    #[Assert\Length(
+        min: 2,
+        max: 100,
+        minMessage: 'O nome deve ter pelo menos {{ limit }} characteres',
+        maxMessage: 'O nome deve ter menos que {{ limit }} characteres',
+    )]
     private ?string $name = null;
 
-    #[ORM\Column(length: 13)]
+    #[ORM\Column(length: 13, unique: true)]
+    #[Assert\NotBlank(message: 'O CRMV não deve estar em branco.')]
+    #[Assert\Length(
+        min: 5,
+        max: 13,
+        minMessage: 'O CRMV deve ter pelo menos {{ limit }} characteres',
+        maxMessage: 'O CRMV deve ter menos que {{ limit }} characteres',
+    )]
     private ?string $crmv = null;
 
     public function getId(): ?int
@@ -47,7 +67,7 @@ class Veterinarian
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(?string $name): static
     {
         $this->name = $name;
 
@@ -59,7 +79,7 @@ class Veterinarian
         return $this->crmv;
     }
 
-    public function setCrmv(string $crmv): static
+    public function setCrmv(?string $crmv): static
     {
         $this->crmv = $crmv;
 

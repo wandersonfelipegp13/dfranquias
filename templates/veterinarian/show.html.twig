@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Veterinarian
+{% endblock %}
+
+{% block body %}
+
+	<h1>Veterinarian</h1>
+
+	<table class="table">
+		<tbody>
+			<tr>
+				<th>Name</th>
+				<td>{{ veterinarian.name }}</td>
+			</tr>
+			<tr>
+				<th>CRMV</th>
+				<td>{{ veterinarian.crmv }}</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<a href="{{ path('app_veterinarian_index') }}">back to list</a>
+
+	<a class="btn btn-primary" href="{{ path('app_veterinarian_edit', {'uuid': veterinarian.uuid}) }}">edit</a>
+
+	{{ include('veterinarian/_delete_form.html.twig') }}
+
+
+{% endblock %}

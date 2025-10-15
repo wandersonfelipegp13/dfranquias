@@ -28,6 +28,56 @@ class AppFixtures extends Fixture
         $veterinarian3->setCrmv('CRMV-RJ 00414');
         $manager->persist($veterinarian3);
 
+        $veterinarian4 = new Veterinarian();
+        $veterinarian4->setName('Daniel Lima');
+        $veterinarian4->setCrmv('CRMV-SP 01012');
+        $manager->persist($veterinarian4);
+
+        $veterinarian5 = new Veterinarian();
+        $veterinarian5->setName('Elisa Fernandes');
+        $veterinarian5->setCrmv('CRMV-SP 01345');
+        $manager->persist($veterinarian5);
+
+        $veterinarian6 = new Veterinarian();
+        $veterinarian6->setName('Felipe Santos');
+        $veterinarian6->setCrmv('CRMV-SP 01678');
+        $manager->persist($veterinarian6);
+
+        $veterinarian7 = new Veterinarian();
+        $veterinarian7->setName('Gabriela Costa');
+        $veterinarian7->setCrmv('CRMV-SP 01901');
+        $manager->persist($veterinarian7);
+
+        $veterinarian8 = new Veterinarian();
+        $veterinarian8->setName('Henrique Oliveira');
+        $veterinarian8->setCrmv('CRMV-SP 02234');
+        $manager->persist($veterinarian8);
+
+        $veterinarian9 = new Veterinarian();
+        $veterinarian9->setName('Isabela Rocha');
+        $veterinarian9->setCrmv('CRMV-SP 02567');
+        $manager->persist($veterinarian9);
+
+        $veterinarian10 = new Veterinarian();
+        $veterinarian10->setName('João Pereira');
+        $veterinarian10->setCrmv('CRMV-SP 02890');
+        $manager->persist($veterinarian10);
+
+        $veterinarian11 = new Veterinarian();
+        $veterinarian11->setName('Alice Martins');
+        $veterinarian11->setCrmv('CRMV-SP 00123');
+        $manager->persist($veterinarian11);
+
+        $veterinarian12 = new Veterinarian();
+        $veterinarian12->setName('Bruno Souza');
+        $veterinarian12->setCrmv('CRMV-SP 00456');
+        $manager->persist($veterinarian12);
+
+        $veterinarian13 = new Veterinarian();
+        $veterinarian13->setName('Camila Ribeiro');
+        $veterinarian13->setCrmv('CRMV-SP 00789');
+        $manager->persist($veterinarian13);
+
         $farm1 = new Farm();
         $farm1->setName('Ouro Preto');
         $farm1->setSize(145);
