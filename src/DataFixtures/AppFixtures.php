@@ -2,6 +2,10 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Cow;
+use App\Entity\Farm;
+use App\Entity\Veterinarian;
+use DateTime;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -9,8 +13,60 @@ class AppFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        // $product = new Product();
-        // $manager->persist($product);
+        $veterinarian1 = new Veterinarian();
+        $veterinarian1->setName('João da Silva');
+        $veterinarian1->setCrmv('CRMV-MG 24673');
+        $manager->persist($veterinarian1);
+
+        $veterinarian2 = new Veterinarian();
+        $veterinarian2->setName('Maria Clara');
+        $veterinarian2->setCrmv('CRMV-SP 00845');
+        $manager->persist($veterinarian2);
+
+        $veterinarian3 = new Veterinarian();
+        $veterinarian3->setName('Luiz Gonçalves');
+        $veterinarian3->setCrmv('CRMV-RJ 00414');
+        $manager->persist($veterinarian3);
+
+        $farm1 = new Farm();
+        $farm1->setName('Ouro Preto');
+        $farm1->setSize(145);
+        $farm1->setManager('Armando Júnior');
+        $farm1->addVeterinarian($veterinarian1);
+        $farm1->addVeterinarian($veterinarian2);
+        $manager->persist($farm1);
+
+        $farm2 = new Farm();
+        $farm2->setName('Roncador');
+        $farm2->setSize(324);
+        $farm2->setManager('Jorge Pereira');
+        $farm2->addVeterinarian($veterinarian2);
+        $farm2->addVeterinarian($veterinarian3);
+        $manager->persist($farm2);
+
+        $cow1 = new Cow();
+        $cow1->setCode('BR120443859707');
+        $cow1->setWeeklyMilkLiters(0.0);
+        $cow1->setWeight(189.6);
+        $cow1->setBirthDate(new DateTime('2024-10-10'));
+        $cow1->setFarm($farm1);
+        $manager->persist($cow1);
+
+        $cow2 = new Cow();
+        $cow2->setCode('BR629495919395');
+        $cow2->setWeeklyMilkLiters(235.27);
+        $cow2->setWeight(340.56);
+        $cow2->setBirthDate(new DateTime('2022-09-04'));
+        $cow2->setFarm($farm1);
+        $manager->persist($cow2);
+
+        $cow3 = new Cow();
+        $cow3->setCode('BR961478335691');
+        $cow3->setWeeklyMilkLiters(210.27);
+        $cow3->setWeight(524.56);
+        $cow3->setBirthDate(new DateTime('2020-01-22'));
+        $cow3->setFarm($farm1);
+        $manager->persist($cow3);
 
         $manager->flush();
     }
