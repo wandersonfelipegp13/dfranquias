@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Farm;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -15,4 +16,10 @@ class FarmRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Farm::class);
     }
+
+    public function listAll(): QueryBuilder
+    {
+        return $this->createQueryBuilder('f');
+    }
+
 }

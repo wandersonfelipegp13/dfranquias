@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Veterinários da Fazenda
+	{{ farm.name }}
+{% endblock %}
+
+{% block body %}
+
+	<h1>Veterinários da Fazenda
+		{{ farm.name }}</h1>
+	<a href="{{ path('app_farm_show', {'uuid': farm.uuid}) }}">Voltar</a>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Name</th>
+				<th>CRMV</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for veterinarian in veterinarians %}
+				<tr>
+					<td>{{ veterinarian.name }}</td>
+					<td>{{ veterinarian.crmv }}</td>
+					<td>
+						{{ include('farm_veterinarian/_disassociate_form.html.twig') }}
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="3">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<div class="navigation">
+		{{ knp_pagination_render(veterinarians) }}
+	</div>
+
+	{{ include('farm_veterinarian/_associate_form.html.twig') }}
+
+{% endblock %}

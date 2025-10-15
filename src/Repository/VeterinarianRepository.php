@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Farm;
 use App\Entity\Veterinarian;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\QueryBuilder;
@@ -17,8 +18,17 @@ class VeterinarianRepository extends ServiceEntityRepository
         parent::__construct($registry, Veterinarian::class);
     }
 
-    public function listAll(): QueryBuilder
+    public function listAll(?Farm $farm = null): QueryBuilder
     {
-        return $this->createQueryBuilder('v');
+        $qb = $this->createQueryBuilder('v');
+
+        if ($farm) {
+            $qb
+                ->innerJoin('v.farms', 'f')
+                ->andWhere('f = :farm')
+                ->setParameter('farm', $farm);
+        }
+
+        return $qb;
     }
 }

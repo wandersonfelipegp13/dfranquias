@@ -6,9 +6,15 @@ use App\Repository\FarmRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: FarmRepository::class)]
+#[UniqueEntity(
+    fields: ['name'],
+    message: 'Este nome já está cadastrado!'
+)]
 #[ORM\HasLifecycleCallbacks]
 class Farm
 {
@@ -21,18 +27,38 @@ class Farm
     private ?string $uuid = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'O nome da fazenda não deve estar em branco.')]
+    #[Assert\Length(
+        min: 2,
+        max: 100,
+        minMessage: 'O nome deve ter pelo menos {{ limit }} characteres.',
+        maxMessage: 'O nome deve ter menos que {{ limit }} characteres.',
+    )]
     private ?string $name = null;
 
     #[ORM\Column]
+    #[Assert\Type('integer', message: 'O tamanho deve ser um número inteiro.')]
+    #[Assert\NotNull(message: 'O tamanho não deve estar em branco.')]
+    #[Assert\Positive(message: 'O tamanho deve ser um número positivo.')]
     private ?int $size = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotNull(message: 'O nome do responsável não deve estar ' .
+        'em branco.')]
+    #[Assert\Length(
+        min: 2,
+        max: 100,
+        minMessage: 'O nome do responsável deve ter pelo menos ' .
+            '{{ limit }} characteres.',
+        maxMessage: 'O nome do responsável deve ter menos que ' .
+            '{{ limit }} characteres.',
+    )]
     private ?string $manager = null;
 
     /**
      * @var Collection<int, Veterinarian>
      */
-    #[ORM\ManyToMany(targetEntity: Veterinarian::class)]
+    #[ORM\ManyToMany(targetEntity: Veterinarian::class, inversedBy: 'farms')]
     private Collection $veterinarians;
 
     /**
@@ -70,7 +96,7 @@ class Farm
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(?string $name): static
     {
         $this->name = $name;
 
@@ -82,7 +108,7 @@ class Farm
         return $this->size;
     }
 
-    public function setSize(int $size): static
+    public function setSize(?int $size): static
     {
         $this->size = $size;
 
@@ -94,7 +120,7 @@ class Farm
         return $this->manager;
     }
 
-    public function setManager(string $manager): static
+    public function setManager(?string $manager): static
     {
         $this->manager = $manager;
 
@@ -111,9 +137,8 @@ class Farm
 
     public function addVeterinarian(Veterinarian $veterinarian): static
     {
-        if (!$this->veterinarians->contains($veterinarian)) {
-            $this->veterinarians->add($veterinarian);
-        }
+
+        $this->veterinarians->add($veterinarian);
 
         return $this;
     }

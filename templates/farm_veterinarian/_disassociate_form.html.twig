@@ -1,0 +1,4 @@
+<form method="delete" action="{{ path('app_farm_veterinarian_disassociate', {'farmUuid': farm.uuid, 'vetUuid': veterinarian.uuid}) }}" onsubmit="return confirm('Tem certeza que deseja desvincular este veterinário?');">
+	<input type="hidden" name="_token" value="{{ csrf_token('desassosiate' ~ farm.uuid  ~ '_' ~ veterinarian.uuid) }}">
+	<button class="btn btn-sm btn-danger">Desvincular</button>
+</form>

@@ -3,8 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Veterinarian;
+use App\Exception\EntityInUseException;
 use App\Form\VeterinarianType;
 use App\Repository\VeterinarianRepository;
+use App\Service\FlashNotifier;
 use App\Service\VeterinarianService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
@@ -20,12 +22,9 @@ final class VeterinarianController extends AbstractController
     public function __construct(
         private EntityManagerInterface $entityManager,
         private VeterinarianRepository $repository,
-        private VeterinarianService $service
-    ) {
-        $this->entityManager = $entityManager;
-        $this->repository = $repository;
-        $this->service = $service;
-    }
+        private VeterinarianService $service,
+        private FlashNotifier $flash
+    ) {}
 
     #[Route(name: 'app_veterinarian_index', methods: ['GET'])]
     public function index(
@@ -36,8 +35,8 @@ final class VeterinarianController extends AbstractController
 
         $veterinarians = $paginator->paginate(
             $query,
-            $request->query->getInt('page', 1), // page number
-            10 // limit per page
+            $request->query->getInt('page', 1),
+            10
         );
 
         return $this->render('veterinarian/index.html.twig', [
@@ -56,9 +55,10 @@ final class VeterinarianController extends AbstractController
             $this->entityManager->persist($veterinarian);
             $this->entityManager->flush();
 
-            $this->successMessage(
+            $this->flash->success(
                 'Veterinário cadastrado com sucesso!',
-                $veterinarian->getUuid()
+                $veterinarian->getUuid(),
+                'app_veterinarian_show'
             );
 
             return $this->redirectToRoute(
@@ -99,9 +99,10 @@ final class VeterinarianController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->entityManager->flush();
 
-            $this->successMessage(
+            $this->flash->success(
                 'Cadastro de veterinário atualizado com sucesso!',
-                $veterinarian->getUuid()
+                $veterinarian->getUuid(),
+                'app_veterinarian_show'
             );
 
             return $this->redirectToRoute(
@@ -120,18 +121,21 @@ final class VeterinarianController extends AbstractController
     #[Route('/{uuid}', name: 'app_veterinarian_delete', methods: ['POST'])]
     public function delete(string $uuid, Request $request): Response
     {
-        $veterinarian = $this->service->findByUuid($uuid);
-
-        if ($this->isCsrfTokenValid(
-            'delete' . $veterinarian->getId(),
+        if (!$this->isCsrfTokenValid(
+            'delete' . $uuid,
             $request->getPayload()->getString('_token')
         )) {
-            $this->entityManager->remove($veterinarian);
-            $this->entityManager->flush();
+            throw $this->createAccessDeniedException('Invalid CSRF token');
+        }
 
-            $this->successMessage(
+        try {
+            $this->service->delete($uuid);
+
+            $this->flash->success(
                 'Cadastro de veterinário excluído com sucesso!'
             );
+        } catch (EntityInUseException $ex) {
+            $this->flash->error($ex->getMessage());
         }
 
         return $this->redirectToRoute(
@@ -139,18 +143,5 @@ final class VeterinarianController extends AbstractController
             [],
             Response::HTTP_SEE_OTHER
         );
-    }
-
-    private function successMessage(string $message, ?string $uuid = null)
-    {
-        if ($uuid) {
-            $message = $message . ' ' .
-                '<a class="alert-link" href="' .
-                $this->generateUrl(
-                    'app_veterinarian_show',
-                    ['uuid' => $uuid]
-                ) . '">Ver detalhes.</a>';
-        }
-        $this->addFlash('success', $message);
     }
 }

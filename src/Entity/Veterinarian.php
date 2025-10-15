@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\VeterinarianRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Uid\Uuid;
@@ -44,6 +46,17 @@ class Veterinarian
     )]
     private ?string $crmv = null;
 
+    /**
+     * @var Collection<int, Farm>
+     */
+    #[ORM\ManyToMany(targetEntity: Farm::class, mappedBy: 'veterinarians')]
+    private Collection $farms;
+
+    public function __construct()
+    {
+        $this->farms = new ArrayCollection();
+    }
+
     public function getId(): ?int
     {
         return $this->id;
@@ -82,6 +95,30 @@ class Veterinarian
     public function setCrmv(?string $crmv): static
     {
         $this->crmv = $crmv;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Farm>
+     */
+    public function getFarms(): Collection
+    {
+        return $this->farms;
+    }
+
+    public function addFarm(Farm $farm): static
+    {
+        if (!$this->farms->contains($farm)) {
+            $this->farms->add($farm);
+        }
+
+        return $this;
+    }
+
+    public function removeFarm(Farm $farm): static
+    {
+        $this->farms->removeElement($farm);
 
         return $this;
     }

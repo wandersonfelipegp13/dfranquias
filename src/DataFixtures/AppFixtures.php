@@ -94,6 +94,85 @@ class AppFixtures extends Fixture
         $farm2->addVeterinarian($veterinarian3);
         $manager->persist($farm2);
 
+        $farm3 = new Farm();
+        $farm3->setName('Fazenda Primavera');
+        $farm3->setSize(150);
+        $farm3->setManager('Carlos Nogueira');
+        $farm3->addVeterinarian($veterinarian1);
+        $farm3->addVeterinarian($veterinarian2);
+        $manager->persist($farm3);
+
+        $farm4 = new Farm();
+        $farm4->setName('Santa Luzia');
+        $farm4->setSize(210);
+        $farm4->setManager('Fernanda Alves');
+        $farm4->addVeterinarian($veterinarian1);
+        $farm4->addVeterinarian($veterinarian4);
+        $manager->persist($farm4);
+
+        $farm5 = new Farm();
+        $farm5->setName('Boa Esperança');
+        $farm5->setSize(185);
+        $farm5->setManager('Ricardo Costa');
+        $farm5->addVeterinarian($veterinarian5);
+        $manager->persist($farm5);
+
+        $farm6 = new Farm();
+        $farm6->setName('Serra Dourada');
+        $farm6->setSize(290);
+        $farm6->setManager('Patrícia Moraes');
+        $farm6->addVeterinarian($veterinarian3);
+        $farm6->addVeterinarian($veterinarian6);
+        $manager->persist($farm6);
+
+        $farm7 = new Farm();
+        $farm7->setName('Vale Verde');
+        $farm7->setSize(410);
+        $farm7->setManager('Eduardo Freitas');
+        $farm7->addVeterinarian($veterinarian4);
+        $farm7->addVeterinarian($veterinarian7);
+        $manager->persist($farm7);
+
+        $farm8 = new Farm();
+        $farm8->setName('Água Clara');
+        $farm8->setSize(135);
+        $farm8->setManager('Beatriz Lemos');
+        $farm8->addVeterinarian($veterinarian8);
+        $farm8->addVeterinarian($veterinarian9);
+        $manager->persist($farm8);
+
+        $farm9 = new Farm();
+        $farm9->setName('Campo Belo');
+        $farm9->setSize(560);
+        $farm9->setManager('Roberto Azevedo');
+        $farm9->addVeterinarian($veterinarian1);
+        $farm9->addVeterinarian($veterinarian10);
+        $manager->persist($farm9);
+
+        $farm10 = new Farm();
+        $farm10->setName('Santa Rita');
+        $farm10->setSize(260);
+        $farm10->setManager('Juliana Rocha');
+        $farm10->addVeterinarian($veterinarian5);
+        $farm10->addVeterinarian($veterinarian7);
+        $manager->persist($farm10);
+
+        $farm11 = new Farm();
+        $farm11->setName('Monte Alegre');
+        $farm11->setSize(320);
+        $farm11->setManager('Luís Carvalho');
+        $farm11->addVeterinarian($veterinarian6);
+        $farm11->addVeterinarian($veterinarian9);
+        $manager->persist($farm11);
+
+        $farm12 = new Farm();
+        $farm12->setName('Estância Bela Vista');
+        $farm12->setSize(450);
+        $farm12->setManager('Mariana Borges');
+        $farm12->addVeterinarian($veterinarian8);
+        $farm12->addVeterinarian($veterinarian10);
+        $manager->persist($farm12);
+
         $cow1 = new Cow();
         $cow1->setCode('BR120443859707');
         $cow1->setWeeklyMilkLiters(0.0);

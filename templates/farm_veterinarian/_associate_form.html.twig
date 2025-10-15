@@ -1,0 +1,26 @@
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#associateVetModal">
+	Vincular Veterinário
+</button>
+
+<div class="modal fade" id="associateVetModal" tabindex="-1" aria-labelledby="associateVetModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<form method="post" action="{{ path('app_farm_veterinarian_associate', {'farmUuid': farm.uuid}) }}">
+				<div class="modal-header">
+					<h5 class="modal-title" id="associateVetModalLabel">Vincular Veterinário por CRMV</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body">
+					<input type="hidden" name="_token" value="{{ csrf_token('associate' ~ farm.uuid) }}">
+					<div class="mb-3">
+						<label for="crmv" class="form-label">CRMV</label>
+						<input type="text" class="form-control" id="crmv" name="crmv" placeholder="Digite o CRMV" required>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="submit" class="btn btn-primary">Associar</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
