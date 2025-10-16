@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Cow{% endblock %}
+
+{% block body %}
+    <h1>Create new Cow</h1>
+    <a href="{{ path('app_cow_index', {'farmUuid': farmUuid}) }}">Voltar</a>
+
+    {{ include('cow/_form.html.twig') }}
+
+{% endblock %}

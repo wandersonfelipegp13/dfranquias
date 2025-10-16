@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Farm;
+use App\Exception\BusinessException;
 use App\Exception\EntityInUseException;
 use App\Form\FarmType;
 use App\Repository\FarmRepository;
@@ -98,13 +99,18 @@ final class FarmController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
 
-            $this->flash->success(
-                'Cadastro de fazenda atualizado com sucesso!',
-                $farm->getUuid(),
-                'app_farm_show'
-            );
+            try {
+                $this->service->update($farm);
+
+                $this->flash->success(
+                    'Cadastro de fazenda atualizado com sucesso!',
+                    $farm->getUuid(),
+                    'app_farm_show'
+                );
+            } catch (BusinessException $ex) {
+                $this->flash->error($ex->getMessage());
+            }
 
             return $this->redirectToRoute(
                 'app_farm_index',

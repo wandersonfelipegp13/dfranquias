@@ -3,8 +3,11 @@
 namespace App\Service;
 
 use App\Entity\Farm;
+use App\Exception\BusinessException;
 use App\Exception\EntityInUseException;
 use App\Exception\FarmAlreadyHasVeterinarianException;
+use App\Exception\FarmCapacityExceededException;
+use App\Repository\CowRepository;
 use App\Repository\FarmRepository;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
@@ -16,7 +19,8 @@ class FarmService
     public function __construct(
         private FarmRepository $farmRepository,
         private VeterinarianService $vetService,
-        private EntityManagerInterface $entityManager
+        private EntityManagerInterface $entityManager,
+        private CowRepository $cowRepository
     ) {}
 
     public function findByUuid(string $uuid): Farm
@@ -28,6 +32,24 @@ class FarmService
         }
 
         return $farm;
+    }
+
+    public function update(Farm $farm)
+    {
+        $cowsCount = $this->cowRepository->countAliveByFarm($farm);
+
+        if ($farm->getSize() * 18 < $cowsCount) {
+            throw new BusinessException(
+                sprintf(
+                    'Não é possível diminuir o tamanho da fazenda, pois '
+                        . 'esta possui %d vacas, e %d ha.',
+                    $cowsCount,
+                    $farm->getSize()
+                )
+            );
+        }
+
+        $this->entityManager->flush();
     }
 
     public function disassociate(string $farmUuid, string $vetUuid): void

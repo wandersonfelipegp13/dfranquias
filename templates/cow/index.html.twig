@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cow index
+{% endblock %}
+
+{% block head %}
+	{{ parent() }}
+	{{ knp_pagination_rel_links(cows) }}
+{% endblock %}
+
+{% block body %}
+	<h1>Cow index</h1>
+	<a href="{{ path('app_farm_show', {'uuid': farm.uuid}) }}">Voltar</a>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Code</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for cow in cows %}
+				<tr>
+					<td>{{ cow.code }}</td>
+					<td>
+						<a href="{{ path('app_cow_show', {'farmUuid': farm.uuid, 'cowUuid': cow.uuid}) }}">show</a>
+						<a href="{{ path('app_cow_edit', {'farmUuid': farm.uuid, 'cowUuid': cow.uuid}) }}">edit</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="2">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<div class="navigation">
+		{{ knp_pagination_render(cows) }}
+	</div>
+
+	<a class="btn btn-primary" href="{{ path('app_cow_new', {'farmUuid': farm.uuid}) }}">
+		Nova vaca
+	</a>
+
+{% endblock %}

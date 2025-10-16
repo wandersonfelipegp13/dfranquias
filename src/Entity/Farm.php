@@ -171,7 +171,6 @@ class Farm
     public function removeCow(Cow $cow): static
     {
         if ($this->cows->removeElement($cow)) {
-            // set the owning side to null (unless already changed)
             if ($cow->getFarm() === $this) {
                 $cow->setFarm(null);
             }
@@ -179,4 +178,5 @@ class Farm
 
         return $this;
     }
+
 }

@@ -6,6 +6,7 @@ use App\Repository\CowRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: CowRepository::class)]
 #[ORM\HasLifecycleCallbacks]
@@ -20,15 +21,36 @@ class Cow
     private ?string $uuid = null;
 
     #[ORM\Column(length: 14)]
+    #[Assert\NotBlank(message: 'O código da vaca não deve estar em branco.')]
+    #[Assert\Length(
+        min: 5,
+        max: 14,
+        minMessage: 'O código deve ter pelo menos {{ limit }} characteres.',
+        maxMessage: 'O código deve ter menos que {{ limit }} characteres.',
+    )]
     private ?string $code = null;
 
     #[ORM\Column]
+    #[Assert\Type('float', message: 'A produção deve ser um número real.')]
+    #[Assert\NotNull(
+        message: 'A produção em litros não deve estar em branco.'
+    )]
+    #[Assert\PositiveOrZero(
+        message: 'A produção em Litros deve ser maior ou igual a 0.'
+    )]
     private ?float $weeklyMilkLiters = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'O peso não deve estar em branco.')]
+    #[Assert\Positive(message: 'O peso deve ser positivo.')]
     private ?float $weight = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Assert\NotNull(message: 'A data de nascimento não deve estar em branco.')]
+    #[Assert\LessThan(
+        'today',
+        message: 'A data de nascimento não pode ser futura.'
+    )]
     private ?\DateTime $birthDate = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]

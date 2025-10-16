@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cow{% endblock %}
+
+{% block body %}
+    <h1>Cow</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Code</th>
+                <td>{{ cow.code }}</td>
+            </tr>
+            <tr>
+                <th>WeeklyMilkLiters</th>
+                <td>{{ cow.weeklyMilkLiters }}</td>
+            </tr>
+            <tr>
+                <th>Weight</th>
+                <td>{{ cow.weight }}</td>
+            </tr>
+            <tr>
+                <th>BirthDate</th>
+                <td>{{ cow.birthDate ? cow.birthDate|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>SlaughterDate</th>
+                <td>{{ cow.slaughterDate ? cow.slaughterDate|date('Y-m-d') : '--' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_cow_index', {'farmUuid': cow.farm.uuid}) }}">back to list</a>
+
+    <a href="{{ path('app_cow_edit', {'farmUuid': cow.farm.uuid, 'cowUuid': cow.uuid}) }}">edit</a>
+
+    {# {{ include('cow/_delete_form.html.twig') }} #}
+{% endblock %}

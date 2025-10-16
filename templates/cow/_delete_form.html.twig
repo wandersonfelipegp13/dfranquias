@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_cow_delete', {'farmUuid': cow.farm.uuid, 'cowUuid': cow.uuid}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ cow.uuid) }}">
+    <button class="btn btn-link text-danger">Delete</button>
+</form>

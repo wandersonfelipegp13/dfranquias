@@ -29,5 +29,7 @@
 
 	<a class="btn btn-primary" href="{{ path('app_farm_veterinarians_index', {'farmUuid': farm.uuid}) }}">Veterinários</a>
 
+	<a class="btn btn-primary" href="{{ path('app_cow_index', {'farmUuid': farm.uuid}) }}">Vacas</a>
+
 	{{ include('farm/_delete_form.html.twig') }}
 {% endblock %}
