@@ -179,6 +179,7 @@ class AppFixtures extends Fixture
         $cow1->setWeight(189.6);
         $cow1->setBirthDate(new DateTime('2024-10-10'));
         $cow1->setFarm($farm1);
+        $cow1->setFeed(236);
         $manager->persist($cow1);
 
         $cow2 = new Cow();
@@ -187,6 +188,7 @@ class AppFixtures extends Fixture
         $cow2->setWeight(340.56);
         $cow2->setBirthDate(new DateTime('2022-09-04'));
         $cow2->setFarm($farm1);
+        $cow2->setFeed(295);
         $manager->persist($cow2);
 
         $cow3 = new Cow();
@@ -195,6 +197,7 @@ class AppFixtures extends Fixture
         $cow3->setWeight(524.56);
         $cow3->setBirthDate(new DateTime('2020-01-22'));
         $cow3->setFarm($farm1);
+        $cow3->setFeed(67);
         $manager->persist($cow3);
 
         $cow4 = new Cow();
@@ -203,6 +206,7 @@ class AppFixtures extends Fixture
         $cow4->setWeight(421.7);
         $cow4->setBirthDate(new DateTime('2022-05-12'));
         $cow4->setFarm($farm2);
+        $cow4->setFeed(172);
         $manager->persist($cow4);
 
         $cow5 = new Cow();
@@ -211,6 +215,7 @@ class AppFixtures extends Fixture
         $cow5->setWeight(398.2);
         $cow5->setBirthDate(new DateTime('2023-03-08'));
         $cow5->setFarm($farm1);
+        $cow5->setFeed(67);
         $manager->persist($cow5);
 
         $cow6 = new Cow();
@@ -219,6 +224,7 @@ class AppFixtures extends Fixture
         $cow6->setWeight(435.5);
         $cow6->setBirthDate(new DateTime('2021-11-21'));
         $cow6->setFarm($farm1);
+        $cow6->setFeed(150);
         $manager->persist($cow6);
 
         $cow7 = new Cow();
@@ -227,6 +233,7 @@ class AppFixtures extends Fixture
         $cow7->setWeight(376.0);
         $cow7->setBirthDate(new DateTime('2022-09-17'));
         $cow7->setFarm($farm1);
+        $cow7->setFeed(103);
         $manager->persist($cow7);
 
         $cow8 = new Cow();
@@ -235,6 +242,7 @@ class AppFixtures extends Fixture
         $cow8->setWeight(410.3);
         $cow8->setBirthDate(new DateTime('2023-01-14'));
         $cow8->setFarm($farm1);
+        $cow8->setFeed(343);
         $manager->persist($cow8);
 
         $cow9 = new Cow();
@@ -243,6 +251,7 @@ class AppFixtures extends Fixture
         $cow9->setWeight(389.7);
         $cow9->setBirthDate(new DateTime('2022-12-05'));
         $cow9->setFarm($farm1);
+        $cow9->setFeed(70);
         $manager->persist($cow9);
 
         $cow10 = new Cow();
@@ -251,6 +260,7 @@ class AppFixtures extends Fixture
         $cow10->setWeight(442.2);
         $cow10->setBirthDate(new DateTime('2021-07-23'));
         $cow10->setFarm($farm1);
+        $cow10->setFeed(503);
         $manager->persist($cow10);
 
         $cow11 = new Cow();
@@ -259,6 +269,7 @@ class AppFixtures extends Fixture
         $cow11->setWeight(428.4);
         $cow11->setBirthDate(new DateTime('2023-04-02'));
         $cow11->setFarm($farm1);
+        $cow11->setFeed(103);
         $manager->persist($cow11);
 
         $cow12 = new Cow();
@@ -267,6 +278,7 @@ class AppFixtures extends Fixture
         $cow12->setWeight(394.9);
         $cow12->setBirthDate(new DateTime('2022-10-29'));
         $cow12->setFarm($farm1);
+        $cow12->setFeed(456.6);
         $manager->persist($cow12);
 
         $cow13 = new Cow();
@@ -275,6 +287,7 @@ class AppFixtures extends Fixture
         $cow13->setWeight(401.6);
         $cow13->setBirthDate(new DateTime('2021-09-05'));
         $cow13->setFarm($farm1);
+        $cow13->setFeed(213.34);
         $manager->persist($cow13);
 
         $manager->flush();

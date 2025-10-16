@@ -18,6 +18,7 @@ class CowType extends AbstractType
             ->add('weeklyMilkLiters')
             ->add('weight')
             ->add('birthDate')
+            ->add('feed')
         ;
     }
 

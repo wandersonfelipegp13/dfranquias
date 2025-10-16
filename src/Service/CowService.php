@@ -6,6 +6,7 @@ use App\Entity\Cow;
 use App\Exception\BusinessException;
 use App\Exception\FarmCapacityExceededException;
 use App\Repository\CowRepository;
+use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -21,6 +22,17 @@ class CowService
     public function findByUuid(string $uuid): Cow
     {
         $cow = $this->cowRepository->findOneBy(['uuid' => $uuid]);
+
+        if (!$cow) {
+            throw new NotFoundHttpException('Vaca não encontrada!');
+        }
+
+        return $cow;
+    }
+
+    public function findByCode(string $code): Cow
+    {
+        $cow = $this->cowRepository->findOneBy(['code' => $code]);
 
         if (!$cow) {
             throw new NotFoundHttpException('Vaca não encontrada!');
@@ -54,9 +66,18 @@ class CowService
             throw new FarmCapacityExceededException($farm);
         }
 
-            $cow->setFarm($farm);
+        $cow->setFarm($farm);
 
-        $this->validate($cow->getCode());
+        $cowDB = $this->cowRepository->findOneBy([
+            'code' => $cow->getCode(),
+            'slaughterDate' => null
+        ]);
+
+        if ($cowDB) {
+            throw new BusinessException(
+                'Já existe uma vaca viva com esse código!'
+            );
+        }
 
         $this->entityManager->persist($cow);
         $this->entityManager->flush();
@@ -64,23 +85,32 @@ class CowService
 
     public function update(Cow $cow)
     {
-        $this->validate($cow->getCode());
-        $this->entityManager->flush();
-    }
+        // $this->validate($cow->getCode(), $cow);
+        $cowDB = $this->cowRepository->findOneBy([
+            'code' => $cow->getCode(),
+            'slaughterDate' => null
+        ]);
 
-    private function validate(string $code)
-    {
-        if ($this->cowRepository->existsLivingCowWithCode($code)) {
+        if ($cowDB && $cowDB->getId() != $cow->getId()) {
             throw new BusinessException(
                 'Já existe uma vaca viva com esse código!'
             );
         }
+
+        $this->entityManager->flush();
     }
 
     public function delete(string $cowUuid, string $farmUuid)
     {
         $cow = $this->findByUuidAndFarm($cowUuid, $farmUuid);
         $this->entityManager->remove($cow);
+        $this->entityManager->flush();
+    }
+
+    public function sendToSlaughter(string $cowUuid)
+    {
+        $cow = $this->findByUuid($cowUuid);
+        $cow->setSlaughterDate(new DateTime());
         $this->entityManager->flush();
     }
 }

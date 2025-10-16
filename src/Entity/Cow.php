@@ -60,6 +60,12 @@ class Cow
     #[ORM\JoinColumn(nullable: false)]
     private ?Farm $farm = null;
 
+    #[ORM\Column]
+    #[Assert\Type('float')]
+    #[Assert\NotNull(message: 'O consumo de ração não deve estar em branco.')]
+    #[Assert\Positive(message: 'O consumo de ração deve ser positivo.')]
+    private ?float $feed = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -146,6 +152,18 @@ class Cow
     public function setFarm(?Farm $farm): static
     {
         $this->farm = $farm;
+
+        return $this;
+    }
+
+    public function getFeed(): ?float
+    {
+        return $this->feed;
+    }
+
+    public function setFeed(?float $feed): static
+    {
+        $this->feed = $feed;
 
         return $this;
     }
