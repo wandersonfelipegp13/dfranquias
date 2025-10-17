@@ -112,6 +112,7 @@ class CowRepository extends ServiceEntityRepository
     {
         return (float) $this->createQueryBuilder('c')
             ->select('COALESCE(SUM(c.weeklyMilkLiters), 0)')
+            ->andWhere('c.slaughterDate IS NULL')
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -120,6 +121,7 @@ class CowRepository extends ServiceEntityRepository
     {
         return (float) $this->createQueryBuilder('c')
             ->select('COALESCE(SUM(c.feed), 0)')
+            ->andWhere('c.slaughterDate IS NULL')
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -133,6 +135,7 @@ class CowRepository extends ServiceEntityRepository
             ->where('c.birthDate > :limit')
             ->andWhere('c.feed > 500')
             ->setParameter('limit', $oneYearAgo)
+            ->andWhere('c.slaughterDate IS NULL')
             ->getQuery()
             ->getSingleScalarResult();
     }

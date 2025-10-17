@@ -60,7 +60,7 @@ class CowService
         $farm = $this->farmService->findByUuid($farmUuid);
 
         if (
-            $farm->getSize() * 18 <
+            $farm->getSize() * 18 <=
             $this->cowRepository->countAliveByFarm($farm)
         ) {
             throw new FarmCapacityExceededException($farm);
@@ -85,7 +85,6 @@ class CowService
 
     public function update(Cow $cow)
     {
-        // $this->validate($cow->getCode(), $cow);
         $cowDB = $this->cowRepository->findOneBy([
             'code' => $cow->getCode(),
             'slaughterDate' => null

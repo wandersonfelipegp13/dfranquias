@@ -24,6 +24,10 @@
                     <td>{{ cow.weeklyMilkLiters }} Litros</td>
                 </tr>
                 <tr>
+                    <th scope="row" class="text-end">Peso</th>
+                    <td>{{ cow.weight }} Kg</td>
+                </tr>
+                <tr>
                     <th scope="row" class="text-end">Data de Nascimento</th>
                     <td>{{ cow.birthDate ? cow.birthDate|date('Y-m-d') : '' }}</td>
                 </tr>

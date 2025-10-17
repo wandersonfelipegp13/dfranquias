@@ -37,7 +37,7 @@ class FarmService
     {
         $cowsCount = $this->cowRepository->countAliveByFarm($farm);
 
-        if ($farm->getSize() * 18 < $cowsCount) {
+        if ($farm->getSize() * 18 <= $cowsCount) {
             throw new BusinessException(
                 sprintf(
                     'Não é possível diminuir o tamanho da fazenda, pois '
