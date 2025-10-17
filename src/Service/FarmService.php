@@ -6,7 +6,6 @@ use App\Entity\Farm;
 use App\Exception\BusinessException;
 use App\Exception\EntityInUseException;
 use App\Exception\FarmAlreadyHasVeterinarianException;
-use App\Exception\FarmCapacityExceededException;
 use App\Repository\CowRepository;
 use App\Repository\FarmRepository;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;

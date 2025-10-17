@@ -9,37 +9,48 @@
 {% endblock %}
 
 {% block body %}
-	<h1>Farm index</h1>
 
-	<table class="table">
-		<thead>
-			<tr>
-				<th>Name</th>
-				<th>Manager</th>
-				<th>actions</th>
-			</tr>
-		</thead>
-		<tbody>
-			{% for farm in farms %}
-				<tr>
-					<td>{{ farm.name }}</td>
-					<td>{{ farm.manager }}</td>
-					<td>
-						<a href="{{ path('app_farm_show', {'uuid': farm.uuid}) }}">show</a>
-						<a href="{{ path('app_farm_edit', {'uuid': farm.uuid}) }}">edit</a>
-					</td>
-				</tr>
-			{% else %}
-				<tr>
-					<td colspan="2">no records found</td>
-				</tr>
-			{% endfor %}
-		</tbody>
-	</table>
+	<div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Fazendas</h1>
+        <a href="{{ path('app_farm_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Nova Fazenda
+        </a>
+    </div>
 
-	<div class="navigation">
-		{{ knp_pagination_render(farms) }}
-	</div>
+	{% if farms|length > 0 %}
+        <div class="table-responsive shadow-sm rounded-3">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Responsável</th>
+                        <th class="text-center" style="width: 150px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for farm in farms %}
+                        <tr>
+                            <td>{{ farm.name }}</td>
+                            <td>{{ farm.manager }}</td>
+                            <td class="text-center">
+                                <a href="{{ path('app_farm_show', {'uuid': farm.uuid}) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Ver
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-	<a href="{{ path('app_farm_new') }}">Create new</a>
+        <div class="d-flex justify-content-center mt-4">
+            {{ knp_pagination_render(farms) }}
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-4">
+            Nenhuma fazenda encontrada.
+        </div>
+    {% endif %}
+
 {% endblock %}

@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Controller;
+
+use App\Repository\CowRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+
+class DashboardController extends AbstractController
+{
+    #[Route('/', name: 'app_dashboard')]
+    public function index(CowRepository $cowRepository): Response
+    {
+        $totalMilk = $cowRepository->getTotalWeeklyMilk();
+        $totalFeed = $cowRepository->getTotalWeeklyFeed();
+        $youngHighFeed = $cowRepository->countYoungerThanOneYearAndHighFeed();
+
+        return $this->render('dashboard/index.html.twig', [
+            'totalMilk' => $totalMilk,
+            'totalFeed' => $totalFeed,
+            'youngHighFeed' => $youngHighFeed,
+        ]);
+    }
+}

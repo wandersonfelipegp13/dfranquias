@@ -1,38 +1,48 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Cow{% endblock %}
+{% block title %}Detelhes da Vaca{% endblock %}
 
 {% block body %}
-    <h1>Cow</h1>
+<div class="container">
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Code</th>
-                <td>{{ cow.code }}</td>
-            </tr>
-            <tr>
-                <th>WeeklyMilkLiters</th>
-                <td>{{ cow.weeklyMilkLiters }}</td>
-            </tr>
-            <tr>
-                <th>Weight</th>
-                <td>{{ cow.weight }}</td>
-            </tr>
-            <tr>
-                <th>BirthDate</th>
-                <td>{{ cow.birthDate ? cow.birthDate|date('Y-m-d') : '' }}</td>
-            </tr>
-            <tr>
-                <th>SlaughterDate</th>
-                <td>{{ cow.slaughterDate ? cow.slaughterDate|date('Y-m-d') : '--' }}</td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="d-flex align-items-center mb-4">
+        <a href="{{ path('app_cow_index', {'farmUuid': cow.farm.uuid}) }}" class="btn btn-link-secondary me-3 d-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h4>Detalhes da Vaca</h4>
+    </div>
 
-    <a href="{{ path('app_cow_index', {'farmUuid': cow.farm.uuid}) }}">back to list</a>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <tbody>
+				<tr>
+                    <th scope="row" class="text-end">Código</th>
+                    <td>{{ cow.code }}</td>
+                </tr>
+				<tr>
+                    <th scope="row" class="text-end">Produção Semanal de Leite</th>
+                    <td>{{ cow.weeklyMilkLiters }} Litros</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-end">Data de Nascimento</th>
+                    <td>{{ cow.birthDate ? cow.birthDate|date('Y-m-d') : '' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-end">Consumo Semanal de Ração</th>
+                    <td>{{ cow.feed }} Kilos</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-    <a href="{{ path('app_cow_edit', {'farmUuid': cow.farm.uuid, 'cowUuid': cow.uuid}) }}">edit</a>
+    <div class="mt-4 d-flex flex-wrap gap-2">
+        <a href="{{ path('app_cow_edit', {'farmUuid': cow.farm.uuid, 'cowUuid': cow.uuid}) }}" class="btn btn-primary">
+            Editar
+        </a>
 
-    {# {{ include('cow/_delete_form.html.twig') }} #}
+        {{ include('cow/_delete_form.html.twig', { 'farmUuid': cow.farm.uuid, 'cowUuid': cow.uuid, 'class': 'd-inline' }) }}
+    </div>
+
+</div>
 {% endblock %}
+

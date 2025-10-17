@@ -1,14 +1,23 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Cow
-{% endblock %}
+{% block title %}Editar Vaca{% endblock %}
 
 {% block body %}
-	<h1>Edit Cow</h1>
+	<div class="container">
 
-	{{ include('cow/_form.html.twig', {'button_label': 'Update'}) }}
+		<div class="d-flex align-items-center mb-4">
+			<a href="{{ path('app_cow_show', {'farmUuid': cow.farm.uuid, 'cowUuid': cow.uuid}) }}" class="btn btn-link-secondary me-3 d-flex align-items-center gap-1">
+				<i class="bi bi-arrow-left"></i>
+			</a>
+			<h4>Editar Vaca</h4>
+		</div>
 
-	<a href="{{ path('app_cow_index', {'farmUuid': cow.farm.uuid}) }}">back to list</a>
+		<div class="card shadow-sm border-0 rounded-3 p-4 mb-4">
+			{{ include('cow/_form.html.twig', {'button_label': 'Atualizar'}) }}
+			<div class="mt-3">
+				{{ include('cow/_delete_form.html.twig') }}
+			</div>
+		</div>
 
-	{{ include('cow/_delete_form.html.twig') }}
+	</div>
 {% endblock %}

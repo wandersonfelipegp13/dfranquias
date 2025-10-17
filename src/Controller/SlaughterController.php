@@ -80,7 +80,7 @@ final class SlaughterController extends AbstractController
             10
         );
 
-        return $this->render('slaughter/_report.html.twig', [
+        return $this->render('slaughter/report.html.twig', [
             'form' => $form->createView(),
             'cows' => $cows,
         ]);

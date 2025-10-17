@@ -47,7 +47,7 @@ class Cow
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     #[Assert\NotNull(message: 'A data de nascimento não deve estar em branco.')]
-    #[Assert\LessThan(
+    #[Assert\LessThanOrEqual(
         'today',
         message: 'A data de nascimento não pode ser futura.'
     )]
@@ -89,7 +89,7 @@ class Cow
         return $this->code;
     }
 
-    public function setCode(string $code): static
+    public function setCode(?string $code): static
     {
         $this->code = $code;
 
@@ -101,7 +101,7 @@ class Cow
         return $this->weeklyMilkLiters;
     }
 
-    public function setWeeklyMilkLiters(float $weeklyMilkLiters): static
+    public function setWeeklyMilkLiters(?float $weeklyMilkLiters): static
     {
         $this->weeklyMilkLiters = $weeklyMilkLiters;
 
@@ -113,7 +113,7 @@ class Cow
         return $this->weight;
     }
 
-    public function setWeight(float $weight): static
+    public function setWeight(?float $weight): static
     {
         $this->weight = $weight;
 
@@ -125,7 +125,7 @@ class Cow
         return $this->birthDate;
     }
 
-    public function setBirthDate(\DateTime $birthDate): static
+    public function setBirthDate(?\DateTime $birthDate): static
     {
         $this->birthDate = $birthDate;
 

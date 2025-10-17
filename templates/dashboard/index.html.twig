@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">Dashboard</h1>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Leite produzido/semana</h5>
+                    <p class="display-6 text-primary">{{ totalMilk|number_format(2, ',', '.') }} L</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Ração consumida/semana</h5>
+                    <p class="display-6 text-success">{{ totalFeed|number_format(2, ',', '.') }} kg</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">≤ 1 ano e >500kg ração</h5>
+                    <p class="display-6 text-danger">{{ youngHighFeed }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

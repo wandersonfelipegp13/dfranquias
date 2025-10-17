@@ -13,9 +13,12 @@ class VeterinarianType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('name')
-            ->add('crmv')
-        ;
+            ->add('name', TextType::class, [
+                'label' => 'Nome',
+            ])
+            ->add('crmv', TextType::class, [
+                'label' => 'CRMV',
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

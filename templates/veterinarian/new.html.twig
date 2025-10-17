@@ -1,11 +1,20 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Veterinarian{% endblock %}
+{% block title %}Nova Fazenda{% endblock %}
 
 {% block body %}
-    <h1>Create new Veterinarian</h1>
+<div class="container">
 
-    {{ include('veterinarian/_form.html.twig') }}
+    <div class="d-flex align-items-center mb-4">
+        <a href="{{ path('app_veterinarian_index') }}" class="btn btn-link-secondary me-3 d-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h4>Cadastro de Veterinário</h4>
+    </div>
 
-    <a href="{{ path('app_veterinarian_index') }}">back to list</a>
+    <div class="card shadow-sm border-0 rounded-3 p-4 mb-4">
+        {{ include('veterinarian/_form.html.twig', {'button_label': 'Criar'}) }}
+    </div>
+
+</div>
 {% endblock %}

@@ -1,30 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Veterinarian
-{% endblock %}
+{% block title %}Veterinário {{ veterinarian.name }}{% endblock %}
 
 {% block body %}
+<div class="container">
 
-	<h1>Veterinarian</h1>
+    <div class="d-flex align-items-center mb-4">
+        <a href="{{ path('app_veterinarian_index') }}" class="btn btn-link-secondary me-3 d-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h4>Detalhes do Veterinário</h4>
+    </div>
 
-	<table class="table">
-		<tbody>
-			<tr>
-				<th>Name</th>
-				<td>{{ veterinarian.name }}</td>
-			</tr>
-			<tr>
-				<th>CRMV</th>
-				<td>{{ veterinarian.crmv }}</td>
-			</tr>
-		</tbody>
-	</table>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <tbody>
+				<tr>
+                    <th scope="row" class="text-end">Nome</th>
+                    <td>{{ veterinarian.name }}</td>
+                </tr>
+				<tr>
+                    <th scope="row" class="text-end">CRMV</th>
+                    <td>{{ veterinarian.crmv }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-	<a href="{{ path('app_veterinarian_index') }}">back to list</a>
+    <div class="mt-4 d-flex flex-wrap gap-2">
+        <a href="{{ path('app_veterinarian_edit', {'uuid': veterinarian.uuid}) }}" class="btn btn-primary">
+            Editar
+        </a>
 
-	<a class="btn btn-primary" href="{{ path('app_veterinarian_edit', {'uuid': veterinarian.uuid}) }}">edit</a>
+        {{ include('veterinarian/_delete_form.html.twig', { 'class': 'd-inline' }) }}
+    </div>
 
-	{{ include('veterinarian/_delete_form.html.twig') }}
-
-
+</div>
 {% endblock %}
