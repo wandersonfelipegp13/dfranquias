@@ -14,6 +14,10 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 RUN rm -rf /var/cache/apk/*
 
+WORKDIR /var/www/html
+
+RUN apk update && apk add --no-cache nodejs npm
+
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
